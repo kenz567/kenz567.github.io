@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #616263;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        .container {
+            background: rgb(204, 203, 203);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+            border: 3px solid #4a90e2;
+        }
+
+        #title { color: #333; }
+
+        #timer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4a90e2;
+            margin: 20px 0;
+        }
+
+        /* The Button Style */
+        button {
+            background-color: #4a90e2;
+            color: rgb(0, 0, 0);
+            border: 3px solid #014ba0;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            /* This makes the changes look smooth */
+            transition: all 0.3s ease; 
+        }
+
+        /* 1. The Glow Effect */
+        button:hover { 
+            background-color: #357abd;
+            /* Creates the outer glow */
+            box-shadow: 0 0 15px rgba(26, 124, 236, 0.8); 
+        }
+
+        /* 2. The Bounce Effect */
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        button:active {
+            /* This triggers the animation when clicked */
+            animation: bounce 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="title">Countdown to...</h1>
+        
+        <button onclick="startCountdown('2027-01-01T00:00:00', 'New Year 2027')">New Year 2027</button>
+        <button onclick="startCountdown('2026-12-25T00:00:00', 'Christmas 2026')">Christmas 2026</button>
+        <button onclick="startCountdown('2026-07-17T14:30:00', '6 Weeks Holiday 2026')">6 Weeks Holiday 2026</button>
+        <button onclick="startCountdown('2026-09-17T08:25:00', '6 Weeks Holiday Return 2026')">6 Weeks Holiday Return 2026</button>
+        
+        <div id="timer">Select an event!</div>
+    </div>
+
+    <script>
+        let timerInterval;
+
+        function startCountdown(dateString, eventName) {
+            clearInterval(timerInterval);
+            document.getElementById("title").innerText = "Countdown to " + eventName;
+
+            const countdownDate = new Date(dateString).getTime();
+
+            timerInterval = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("timer").innerHTML = days + "d " + hours + "h " 
+                + minutes + "m " + seconds + "s ";
+
+                if (distance < 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("timer").innerHTML = "It's time!";
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
