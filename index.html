@@ -42,18 +42,14 @@
             margin: 5px;
             border-radius: 8px;
             cursor: pointer;
-            /* This makes the changes look smooth */
             transition: all 0.3s ease; 
         }
 
-        /* 1. The Glow Effect */
         button:hover { 
             background-color: #357abd;
-            /* Creates the outer glow */
             box-shadow: 0 0 15px rgba(26, 124, 236, 0.8); 
         }
 
-        /* 2. The Bounce Effect */
         @keyframes bounce {
             0% { transform: scale(1); }
             50% { transform: scale(0.9); }
@@ -61,8 +57,16 @@
         }
 
         button:active {
-            /* This triggers the animation when clicked */
             animation: bounce 0.2s ease;
+        }
+
+        /* New Footer Style */
+        footer {
+            position: absolute;
+            bottom: 10px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.8;
         }
     </style>
 </head>
@@ -78,6 +82,11 @@
         
         <div id="timer">Select an event!</div>
     </div>
+
+    <!-- Your new footer -->
+    <footer>
+        &copy; 2026 Made by Kenz
+    </footer>
 
     <script>
         let timerInterval;
